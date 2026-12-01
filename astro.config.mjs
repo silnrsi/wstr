@@ -137,6 +137,11 @@ export default defineConfig({
                 // Relative path to your custom CSS file
                 './src/styles/custom.css',
             ],
+            pagefind: {
+                index: {
+                    includeCharacters: "+"
+                }
+            },
             plugins: [
                 starlightLinksValidator({
                     failOnError: false,
