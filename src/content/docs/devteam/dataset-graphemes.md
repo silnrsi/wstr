@@ -1,6 +1,7 @@
 ---
 title: Dataset - Graphemes and Phonemes
 lastUpdated: 2026-09-23
+pagefind: false
 ---
 
 :::note

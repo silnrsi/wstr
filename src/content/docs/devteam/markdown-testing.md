@@ -2,6 +2,7 @@
 title: Markdown testing
 description: Testing markdown plugins and extensions in a normal .md file
 lastUpdated: 2025-11-05
+pagefind: false
 ---
 
 Testing markdown, plugins, and extensions in a normal .md file
