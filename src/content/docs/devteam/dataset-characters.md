@@ -1,6 +1,7 @@
 ---
 title: Dataset - Characters
 lastUpdated: 2025-11-21
+pagefind: false
 ---
 
 :::note

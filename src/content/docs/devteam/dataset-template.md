@@ -1,6 +1,7 @@
 ---
 title: Dataset - Template
 lastUpdated: 2025-11-20
+pagefind: false
 ---
 
 :::note
