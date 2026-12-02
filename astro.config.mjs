@@ -142,6 +142,7 @@ export default defineConfig({
                     includeCharacters: "+"
                 }
             },
+            routeMiddleware: './src/plugins/pagefindMetadataTags.ts',
             plugins: [
                 starlightLinksValidator({
                     failOnError: false,
