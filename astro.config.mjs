@@ -9,6 +9,7 @@ import rehypeExternalLinks from 'rehype-external-links';
 import cookieconsent from "@jop-software/astro-cookieconsent";
 import remarkCharacterDirectives from './src/plugins/remark-usv-directive.mts';
 import remarkSourcesLinkReference from './src/plugins/remark-sources-link-reference.mts';
+import rehypeUSVAnnotator from './src/plugins/rehype-usv-decorator.mts';
 import react from '@astrojs/react';
 
 const googleAnalyticsId = 'G-WHT6CVPT8M';
@@ -247,6 +248,7 @@ export default defineConfig({
                 remarkCharacterDirectives,
             ],
             rehypePlugins: [
+                  rehypeUSVAnnotator,
                   rehypeFigureTitle, 
                 [ rehypeExternalLinks, {
                     target: '_blank', // Open external links in a new tab

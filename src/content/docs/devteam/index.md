@@ -2,6 +2,7 @@
 title: Dev Team Links
 description: Links to dev team pages
 lastUpdated: 2026-09-15
+pagefind: false
 ---
 
 :::note

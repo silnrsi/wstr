@@ -2,6 +2,7 @@
 title: Pages to test
 description: A variety of pages that use our components and should be tested with major system updates
 lastUpdated: 2026-09-15
+pagefind: false
 ---
 
 These pages should be reviewed when there are major astro or component changes:

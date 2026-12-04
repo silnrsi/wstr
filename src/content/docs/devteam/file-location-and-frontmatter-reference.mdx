@@ -2,6 +2,7 @@
 title: File Location and Frontmatter Reference
 description: Where to place files, how to name them, and who to set up frontmatter
 lastUpdated: 2026-04-27
+pagefind: false
 ---
 
 :::note
@@ -77,6 +78,7 @@ sidebar:
 tags: [tag, another tag]
 lastUpdated: 2025-11-18
 draft: true
+pagefind: false
 ---
 ```
 Here are details, with required fields in **bold**. 
@@ -91,8 +93,8 @@ Here are details, with required fields in **bold**.
 - `sidebar: hidden` - optional, keeps page from being listed in sidebar
 - `tags` - strongly recommended but not required, see [Tags](#tags) section below
 - **`lastUpdated`** - required, use yyyy-mm-dd format, should be the date the content is current as of, not the date a minor typo was fixed. This will not be strictly enforced as there may be good reasons for a specific page to not include it. 
-- `draft` - optional, hides page from production builds, not currently recommended
-
+- `draft: true` - optional, hides page from production builds, not currently recommended
+- `pagefind: false` - optional, prevents the page from being indexed by the site search. 
 There are additional frontmatter fields (beginning with `scrprop`)that are used for special types of pages (e.g. Script pages).
 
 ### Article example

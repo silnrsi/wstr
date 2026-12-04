@@ -41,7 +41,7 @@ export function htmlFromUSV(src: string, options: Options) {
     // Concatenate the parts based on options, separated by spaces
     const parts = []
     if (options.usv) {
-        parts.push(`<span class="uni-char-metadata">U+${USVtoString(usv)}</span>`);
+        parts.push(`<span class="uni-char-metadata" data-usv="${USVtoString(usv)}" data-pagefind-index-attrs="data-usv">U+${USVtoString(usv)}</span>`);
     }
     if (options.char) {
         // Decide whether we need to include a dotted circle with combining marks
