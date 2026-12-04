@@ -15,8 +15,8 @@ export default function rehypeUSVAnnotator() {
               type: 'element',
               tagName: 'span',
               properties: {
-                usv: fragment.substring(2),
-                "data-pagefind-index-attrs": "usv"
+                "data-usv": fragment.substring(2),
+                "data-pagefind-index-attrs": "data-usv"
               },
               children: [{ type: 'text', value: fragment }]
             }

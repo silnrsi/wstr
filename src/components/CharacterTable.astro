@@ -10,10 +10,11 @@ const end = parseUSV(endUsv);
 const rows = [];
 for (let usv = start; usv <= end; usv++) {
   const character = getCharacter(usv);
+  if (character === undefined) continue
   rows.push({ 
-    usv: character?.usv, 
+    usv: character.usv, 
     character: character ? String.fromCodePoint(usv) : '', 
-    characterName: character?.name 
+    characterName: character.name 
   });
 }
 ---
@@ -29,7 +30,7 @@ for (let usv = start; usv <= end; usv++) {
     <tbody>
       {rows.map(row => (
         <tr>
-          <td class="uni-char-metadata" usv={row.usv} data-pagefind-index-attrs="usv">U+{row.usv}</td>
+          <td class="uni-char-metadata" data-usv={row.usv} data-pagefind-index-attrs="data-usv">U+{row.usv}</td>
           <td>{row.character}</td>
           <td class="uni-char-metadata">{row.characterName}</td>
         </tr>
