@@ -29,7 +29,7 @@ for (let usv = start; usv <= end; usv++) {
     <tbody>
       {rows.map(row => (
         <tr>
-          <td class="uni-char-metadata">U+{row.usv}</td>
+          <td class="uni-char-metadata" usv={row.usv} data-pagefind-index-attrs="usv">U+{row.usv}</td>
           <td>{row.character}</td>
           <td class="uni-char-metadata">{row.characterName}</td>
         </tr>
