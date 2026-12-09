@@ -1,0 +1,52 @@
+---
+title: OpenType Insertion and Deletion
+tags: [opentype]
+lastUpdated: 2026-12-09
+---
+
+Unlike SIL's Graphite technology, OpenType was not intended to handle all the complexities built into a complex script; it is designed with the idea that a higher level engine will take care of general script-wide behaviors. One of these is reordering - so OpenType does not have real support for reordering.
+
+Sometimes, however, it is necessary to perform reordering at the OpenType level. This can be needed when the script you are working with is not handled well by system software, as may be the case for lesser-known languages.
+
+As an example, suppose we have a script with the following character types: C=consonant, N=nukta, M=mark (diacritic), and V=vowel. The vowel in this case is written to the left side of the syllable cluster, as is sometimes the case in scripts from India and Southeast Asia. So reordering is needed.
+
+You might naturally want to write an OpenType lookup to perform reordering as follows:
+
+```
+lookup insV { sub C   by V C } insV;
+lookup delV { sub M V by M }   delV;
+
+lookup ReorderRtSideV {
+  sub C' lookup insV   N'  M'  V' lookup delV;
+} ReorderRtSideV;
+```
+
+This correctly performs the reordering. But as [Martin Hosken points out][otreorderingexample], now the C is considered the second component of a "ligature" that was defined by the `insV` lookup. This means that the C cannot be used as a base for diacritic attachments - which we need for the nukta and the mark.
+
+So a more convoluted approach (essentially a kludge) is needed. It will make use of an extra character that we'll call X, which could be any arbitrary glyph, such as a dotted circle, or another copy of the V.
+
+```
+lookup insVX { sub C   by V C X } insVX;
+lookup delX  { sub C X by C }     delX;
+lookup delV  { sub M V by M }     delV;
+
+lookup ReorderRtSideV {
+  sub C' lookup insVX  N' lookup delX  M' V' lookup delV;
+} ReorderRtSideV;
+```
+
+This has the effect we want because the `delX` lookup causes C to be treated as the first component of a ligature, so it can serve as a base for diacritics.
+
+But the glyph processing may not be intuitive, so let's step through it.
+
+We start with an input stream of **^ C N M V**. The caret shows the processing index.
+
+_Index 0:_  C is matched, and `insVX` is triggered. The glyph stream is now **V ^ C X N M V**; the caret has advanced one position.
+
+_Index 1:_  Although originally N was at index 1, now C is at index 1. The sub-lookup at index 1 is `delX`, which fires a rule (matching C, not N). The rule deletes the superfluous X and has the side effect of restoring C to its status of first component of its "ligature" so the diacritics can be attached to it. The glyph stream is now **V C ^ N M V**.
+
+_Index 2:_  Originally M was at index 2, but now N is at index 2. There is no sub-lookup, so N is passed into the stream unchanged. The glyph stream is now **V C N ^ M V**.
+
+_Index 3:_  Originally V was at index 3, but now M is at index 3. The sub-lookup at index 3 is `delV`, which fires a rule to delete the final V. The final output is **V C N M ^**.
+
+[otreorderingexample]: https://github.com/OpenType/opentype-layout/blob/master/docs/ligatures.md#reordering-example
