@@ -1,0 +1,41 @@
+---
+title: Kazakh language using Arabic script
+authors: Lorna Evans
+tags: [char-0674, char-06ad, char-06c6 char-06c7, char-06c9, char-06cb, char-06d5, char-0763, script-arab, lang-kk]
+lastUpdated: 2026-12-08
+---
+
+import Character from '/src/components/Character.astro';
+
+Fonts which are intended to support the Kazakh language must include some different design features than those designed for standard Arabic. Some of these designs have been clarified since the characters were first encoded in Unicode.
+
+### ARABIC LETTER HIGH HAMZA and related characters
+
+There are some precomposed characters which are indicated for Kazakh. 
+
+- :usv[0675]{usv char name}
+- :usv[0676]{usv char name}
+- :usv[0677]{usv char name}
+- :usv[0678]{usv char name}
+
+These character are not recommended for use  because their compatibility decompositions. See [ARABIC LETTER HIGH HAMZA and related characters](/articlelib/d/different-kinds-of-arabic-hamza/#arabic-letter-high-hamza-and-related-characters)
+
+### Other required characters for Kazakh
+
+- :usv[06ad]{usv char name}
+- :usv[06c6]{usv char name}
+- :usv[06c7]{usv char name}
+- :usv[06c9]{usv char name}
+- :usv[06cb]{usv char name}
+- :usv[06d5]{usv char name}
+
+Notice how many waw-based characters are used in Kazakh. Font developers will want to ensure they look find next to each other and also next to reh-based characters.
+
+![Some waw-based characters](images/kazakh-waw.png)
+
+### ARABIC LETTER U
+
+A special note for :usv[06c7]{usv char name} might be helpful. The original design of this character in many fonts included a glyph which looked like a _damma_. In fact, this character should be more in the shape of a comma (more vertical than a _damma_ and filled in rather than hollow).
+
+![Design for ARABIC LETTER U](images/kazakh-06c7.png)
+
