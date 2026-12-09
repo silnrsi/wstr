@@ -1,12 +1,14 @@
 ---
 title: Arabic - Potential collisions with Yeh Barree
 description: Description of handling collisions with Yeh Barree
-tags: [script-arab, char-06d2]
+tags: [script-arab, kerning]
 lastUpdated: 2026-12-09
 ---
 
-Sometime when there is a collision between characters, an extra thin kashida-like character can be inserted between the characters to prevent the collision. Another way of handling collisions is to design an alternate glyph which can be used to prevent a collision.
+Sometimes when there is a collision between characters, an extra thin kashida-like character can be inserted between the characters to prevent the collision. Another way of handling collisions is to design an alternate glyph which can be used to prevent a collision.
 
 In SIL's Harmattan, the design of :usv[06d2]{usv char name} originally was designed with a much longer backwards swoosh. When we saw the collisions that people were experiencing, we designed an shorter alternate tail for use when there was a combining mark below. In the examples below, _jeem_ or _noon_ followed by _yeh barree_ have a longer tail. However, when there is an intervening below mark, such as _kasra_, an alternate form of _yeh barree_ is substituted.
 
 ![Alternate yeh barree is used in context of below marks](images/arab-yeh-barree.png)
+
+See also: [Arabic - Kerning and collision avoidance](/articlelib/a/arab-kerning-collision-avoidance)

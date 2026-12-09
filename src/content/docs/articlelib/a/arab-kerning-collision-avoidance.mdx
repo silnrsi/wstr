@@ -1,0 +1,15 @@
+---
+title: Arabic - Kerning and collision avoidance
+description: Description of handling collisions
+tags: [script-arab, kerning]
+lastUpdated: 2026-12-09
+---
+
+Sometimes when there is a collision between characters, an extra thin kashida-like character can be inserted between the characters to prevent the collision. Another way of handling collisions is through kerning.
+
+SIL's fonts have used both methods. In the first row below, a thin kashida-like character has been inserted between the initial form of _yeh_ and the following character in order to prevent the _nuktas_ from colliding. The extra kashida-like insertion only happens if the following character also has _nuktas_ below which would otherwise collide. 
+In the second row below, kerning is used for adjusting the space after _reh_ and _waw_-based characters. See the first column where collision avoidance and kerning are not handled and the second column where collision avoidance and kerning are applied.
+
+![Kerning and collision avoidance](images/arab-kerning-collision-avoidance.png)
+
+See also: [Arabic - Potential collisions with Yeh Barree](/articlelib/a/arab-yeh-barree)
