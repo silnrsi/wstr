@@ -13,5 +13,3 @@ export const onRequest = defineRouteMiddleware(async (context) => {
         })
     }
 });
-
-// <div data-pagefind-meta="tags[content]" hidden>{frontmatter.tags.join(' ')}</div>
