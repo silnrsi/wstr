@@ -33,6 +33,13 @@
     text-overflow: ellipsis;
 }
 
+#lff-sampler-lang {
+    font-size: var(--sl-text-sm);
+    color: var(--sl-color-gray-5);
+    line-height: 50%;
+    margin-top: 0;
+}
+
 .lff-features {
     font-family: monospace;
 }

@@ -117,6 +117,7 @@ function Sample(props: Props) {
         return <div className='lff-sample'>
             <style>{fontFamily}</style>
             <p id='lff-sampler' style={{ fontFamily: family }} lang={sampleLang} dir='auto'>{sampler}</p>
+            {!lang?.startsWith(sampleLang) && <p id='lff-sampler-lang'>{sampleLang}</p>}
         </div>
     }
     return <></>
