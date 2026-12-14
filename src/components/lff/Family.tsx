@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import _samples from '../../data/google-fonts-samples.json'
 
 const samples: Record<string, string | null> = _samples
@@ -54,10 +55,53 @@ const graphite_only = [
     'payaplanna'
 ]
 
+function toKey(lang: string): [string, string] {
+    return lang.toLowerCase().split('-',2) as [string, string]
+}
+
+async function reverseQueryLFF(familyid: string, target_lang: string) {
+    const response = await fetch(`https://lff.languagetechnology.org/fontlangs/${familyid}`)
+    if (!response.ok)
+        throw new Error(await response.text(), { cause: response.status } )
+
+    const [lang,script] = toKey(target_lang)
+    function TargetScriptSet(tags: string[]) {
+        return new Set(tags.map(toKey).filter(([_, s]) => s == script).map(([l,_]) => l))
+    }
+    
+    const langs = await response.json() as Record<string, string[]>
+    const excludes = TargetScriptSet(langs.exclude ?? [])
+    if (excludes.has(lang) || excludes.has('und'))
+        return null
+    
+    const includes = TargetScriptSet(langs.include ?? [])
+    const scriptSamples = TargetScriptSet(Object.keys(samples))
+    
+    return Array.from(includes.has('und') ? scriptSamples: includes.intersection(scriptSamples)).toSorted().map(lang => lang + '-' + script[0].toUpperCase() + script.slice(1))
+}
+
 function Sample(props: Props) {
     const {lang, defaults={} as Defaults, family, familyid, files={}, features} = props
     const flourl = files[defaults?.woff2 ?? defaults?.ttf]?.flourl
     const can_render = !graphite_only.includes(familyid) || navigator.userAgent.toLowerCase().includes('firefox');
+    const [sampler, setSampler] = useState<string>("")
+    const [sampleLang, setSampleLang] = useState<string>("")
+
+    async function fetchSample() {
+        let sample, key = lang?.split('-',2).join('-'); // Reduce to lang + script subtags
+        if (key) {
+            sample = samples[key]
+            if (!sample) {
+                const keys = await reverseQueryLFF(familyid, key)
+                if (!keys) return
+                key = keys[0]
+                sample = samples[key]
+                if (!sample) return
+            }
+            setSampler(sample ?? "Everyone has the right to education.")
+            setSampleLang(key ?? "en-US")
+        }
+    }
 
     if (flourl && can_render)
     {
@@ -67,11 +111,12 @@ function Sample(props: Props) {
             src: url('${flourl}');
             font-feature-settings: ${css_features};
         }`
-        const key = lang?.split('-',2).join('-');
-        const sampler = (key && samples[key]) ?? "Everyone has the right to education."
+
+        useEffect(() => { fetchSample() }, [sampler, sampleLang])
+
         return <div className='lff-sample'>
             <style>{fontFamily}</style>
-            <p id='lff-sampler' style={{ fontFamily: family }} lang={lang} dir='auto'>{sampler}</p>
+            <p id='lff-sampler' style={{ fontFamily: family }} lang={sampleLang} dir='auto'>{sampler}</p>
         </div>
     }
     return <></>
